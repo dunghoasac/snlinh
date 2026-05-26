@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌸 Happy Birthday Nguyễn Ngọc Linh 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ── RESET & BASE ── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --pink:    #f472b6;
+  --rose:    #e11d73;
+  --lilac:   #c084fc;
+  --peach:   #fb923c;
+  --cream:   #fff0f7;
+  --white:   #ffffff;
+  --text:    #6b2157;
+  --subtext: #a855a0;
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Quicksand', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── CUSTOM CURSOR ── */
+#cursor {
+  position: fixed; z-index: 9999;
+  width: 22px; height: 22px;
+  pointer-events: none;
+  transform: translate(-50%,-50%);
+  transition: transform .15s ease;
+  font-size: 18px;
+  line-height: 1;
+}
+#cursor-trail {
+  position: fixed; z-index: 9998;
+  width: 10px; height: 10px;
+  background: rgba(244,114,182,.4);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%,-50%);
+  transition: all .25s ease;
+}
+
+/* ── CANVAS ── */
+#bgCanvas {
+  position: fixed; inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ── INTRO SCREEN ── */
+#intro {
+  position: fixed; inset: 0; z-index: 1000;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #fce4f3 0%, #f0d6ff 50%, #fce4f3 100%);
+  transition: opacity .8s ease, visibility .8s ease;
+}
+#intro.hidden { opacity: 0; visibility: hidden; }
+
+.envelope {
+  font-size: 100px;
+  cursor: pointer;
+  animation: envFloat 2s ease-in-out infinite;
+  filter: drop-shadow(0 12px 24px rgba(244,114,182,.4));
+  transition: transform .2s ease;
+}
+.envelope:hover { transform: scale(1.12) rotate(-5deg); }
+@keyframes envFloat {
+  0%,100% { transform: translateY(0) rotate(-3deg); }
+  50%      { transform: translateY(-16px) rotate(3deg); }
+}
+.intro-hint {
+  margin-top: 24px;
+  font-size: 1.1rem; font-weight: 600;
+  color: var(--rose);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+/* ── MAIN CONTENT ── */
+#main { position: relative; z-index: 1; }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+  position: relative;
+}
+.hero-badge {
+  background: linear-gradient(135deg, var(--pink), var(--lilac));
+  color: white;
+  padding: 6px 20px;
+  border-radius: 99px;
+  font-size: .85rem; font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 20px rgba(244,114,182,.4);
+  animation: fadeDown .6s ease both;
+}
+@keyframes fadeDown {
+  from { opacity:0; transform: translateY(-20px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+.cake-main {
+  font-size: 110px;
+  display: block;
+  animation: cakeBounce 2s ease-in-out infinite, fadeIn .8s .2s ease both;
+  filter: drop-shadow(0 16px 32px rgba(244,114,182,.35));
+}
+@keyframes cakeBounce {
+  0%,100% { transform: translateY(0) scale(1); }
+  50%      { transform: translateY(-18px) scale(1.05); }
+}
+@keyframes fadeIn {
+  from { opacity:0; transform: scale(.7); }
+  to   { opacity:1; transform: scale(1); }
+}
+.hero-title {
+  font-family: 'Pacifico', cursive;
+  font-size: clamp(2.4rem, 8vw, 4.5rem);
+  line-height: 1.15;
+  margin: 20px 0 10px;
+  animation: fadeIn .8s .4s ease both;
+  background: linear-gradient(135deg, var(--rose), var(--lilac), var(--pink));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-name {
+  font-family: 'Pacifico', cursive;
+  font-size: clamp(1.8rem, 6vw, 3.2rem);
+  color: var(--lilac);
+  animation: fadeIn .8s .6s ease both;
+  margin-bottom: 30px;
+}
+.hero-sub {
+  font-size: 1.05rem; color: var(--subtext); font-weight: 500;
+  max-width: 400px;
+  animation: fadeIn .8s .8s ease both;
+  line-height: 1.7;
+}
+.scroll-hint {
+  margin-top: 48px;
+  font-size: .9rem; color: var(--pink); font-weight: 600;
+  animation: bounce2 2s ease infinite, fadeIn .8s 1.2s ease both;
+}
+@keyframes bounce2 {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(8px); }
+}
+
+/* ── SECTION SHARED ── */
+section {
+  padding: 80px 20px;
+  max-width: 780px;
+  margin: 0 auto;
+}
+.section-title {
+  font-family: 'Pacifico', cursive;
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  text-align: center;
+  margin-bottom: 40px;
+  background: linear-gradient(135deg, var(--rose), var(--lilac));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── WISHES CARDS ── */
+.wishes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+.wish-card {
+  background: white;
+  border-radius: 24px;
+  padding: 28px 22px;
+  text-align: center;
+  box-shadow: 0 4px 24px rgba(244,114,182,.12);
+  border: 1.5px solid rgba(244,114,182,.18);
+  transition: transform .3s ease, box-shadow .3s ease;
+  cursor: default;
+  opacity: 0;
+  transform: translateY(30px);
+}
+.wish-card.visible {
+  animation: cardIn .6s ease forwards;
+}
+@keyframes cardIn {
+  to { opacity:1; transform: translateY(0); }
+}
+.wish-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 16px 48px rgba(244,114,182,.25);
+}
+.wish-icon { font-size: 48px; margin-bottom: 14px; display: block; }
+.wish-title {
+  font-family: 'Pacifico', cursive;
+  font-size: 1.1rem;
+  color: var(--rose);
+  margin-bottom: 8px;
+}
+.wish-text { font-size: .92rem; color: var(--subtext); line-height: 1.65; }
+
+/* ── MESSAGE ── */
+.message-box {
+  background: white;
+  border-radius: 28px;
+  padding: 40px 36px;
+  box-shadow: 0 4px 32px rgba(244,114,182,.13);
+  border: 1.5px solid rgba(244,114,182,.2);
+  position: relative;
+  overflow: hidden;
+}
+.message-box::before {
+  content: '💌';
+  position: absolute; top: -20px; right: 24px;
+  font-size: 72px; opacity: .08;
+}
+.message-text {
+  font-size: 1.05rem; line-height: 1.9;
+  color: var(--text);
+  white-space: pre-line;
+}
+.message-sign {
+  margin-top: 24px;
+  text-align: right;
+  font-family: 'Pacifico', cursive;
+  color: var(--pink);
+  font-size: 1.1rem;
+}
+
+/* ── COUNTDOWN ── */
+.countdown-wrap {
+  text-align: center;
+}
+.countdown-note {
+  font-size: .95rem; color: var(--subtext);
+  margin-bottom: 28px;
+}
+.cd-grid {
+  display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;
+}
+.cd-box {
+  background: linear-gradient(135deg, var(--pink), var(--lilac));
+  border-radius: 20px;
+  width: 90px; padding: 18px 0;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(244,114,182,.3);
+  color: white;
+}
+.cd-num {
+  font-family: 'Pacifico', cursive;
+  font-size: 2.4rem;
+  line-height: 1;
+  display: block;
+}
+.cd-label { font-size: .75rem; font-weight: 700; letter-spacing: 1px; opacity: .85; }
+
+/* ── INTERACTIVE WISHES ── */
+.wish-btn-area { text-align: center; }
+.wish-prompt {
+  font-size: 1rem; color: var(--subtext); margin-bottom: 24px; line-height: 1.7;
+}
+.wish-btn {
+  background: linear-gradient(135deg, var(--pink), var(--lilac));
+  color: white;
+  border: none; border-radius: 99px;
+  padding: 16px 40px;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 1.05rem; font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 28px rgba(244,114,182,.4);
+  transition: transform .2s ease, box-shadow .2s ease;
+  position: relative; overflow: hidden;
+}
+.wish-btn::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: white; opacity: 0;
+  transition: opacity .2s ease;
+}
+.wish-btn:hover { transform: translateY(-4px) scale(1.04); box-shadow: 0 16px 40px rgba(244,114,182,.45); }
+.wish-btn:hover::after { opacity: .08; }
+.wish-btn:active { transform: translateY(0) scale(.98); }
+
+#wish-output {
+  margin-top: 28px;
+  background: white;
+  border-radius: 20px;
+  padding: 28px 24px;
+  font-size: 1rem; line-height: 1.8;
+  color: var(--text);
+  box-shadow: 0 4px 20px rgba(244,114,182,.12);
+  border: 1.5px solid rgba(244,114,182,.18);
+  min-height: 80px;
+  display: none;
+  text-align: center;
+  font-weight: 600;
+}
+#wish-output.show { display: block; animation: fadeIn .5s ease; }
+
+/* ── PHOTO / MEMORY BOARD ── */
+.memory-intro {
+  text-align: center;
+  font-size: .95rem; color: var(--subtext);
+  margin-bottom: 28px; line-height: 1.7;
+}
+.drop-zone {
+  border: 2.5px dashed rgba(244,114,182,.45);
+  border-radius: 24px;
+  padding: 48px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: background .3s ease, border-color .3s ease;
+  background: rgba(244,114,182,.03);
+}
+.drop-zone:hover, .drop-zone.drag-over {
+  background: rgba(244,114,182,.08);
+  border-color: var(--pink);
+}
+.drop-icon { font-size: 52px; display: block; margin-bottom: 12px; }
+.drop-label { font-size: .95rem; color: var(--subtext); font-weight: 600; }
+#photo-input { display: none; }
+#photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 14px;
+  margin-top: 24px;
+}
+.photo-thumb {
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 1;
+  box-shadow: 0 4px 16px rgba(0,0,0,.1);
+  position: relative;
+  cursor: pointer;
+  transition: transform .3s ease;
+}
+.photo-thumb:hover { transform: scale(1.04) rotate(1.5deg); }
+.photo-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.photo-thumb .del {
+  position: absolute; top: 6px; right: 6px;
+  background: rgba(255,255,255,.85);
+  border: none; border-radius: 50%;
+  width: 26px; height: 26px;
+  font-size: 13px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity .2s ease;
+}
+.photo-thumb:hover .del { opacity: 1; }
+
+/* ── FIREWORKS BUTTON ── */
+.firework-area { text-align: center; }
+.fw-btn {
+  background: linear-gradient(135deg, #f97316, var(--rose), var(--lilac));
+  color: white; border: none; border-radius: 99px;
+  padding: 18px 48px;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 1.1rem; font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 32px rgba(244,114,182,.4);
+  transition: transform .2s ease, box-shadow .2s ease;
+  letter-spacing: .5px;
+}
+.fw-btn:hover { transform: translateY(-5px) scale(1.05); box-shadow: 0 20px 50px rgba(244,114,182,.5); }
+.fw-btn:active { transform: scale(.97); }
+
+/* ── FOOTER ── */
+footer {
+  text-align: center;
+  padding: 40px 20px 60px;
+  font-size: .9rem; color: var(--subtext);
+  font-weight: 600;
+  position: relative; z-index: 1;
+}
+footer span { color: var(--pink); }
+
+/* ── FLOATING ELEMENTS ── */
+.float-el {
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+  font-size: 1.6rem;
+  animation: floatDrift linear infinite;
+  opacity: .55;
+}
+@keyframes floatDrift {
+  0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+  5%   { opacity: .55; }
+  95%  { opacity: .55; }
+  100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+
+/* ── MUSIC NOTE ── */
+.music-btn {
+  position: fixed; bottom: 24px; right: 24px;
+  z-index: 500;
+  background: linear-gradient(135deg, var(--pink), var(--lilac));
+  border: none; border-radius: 50%;
+  width: 56px; height: 56px;
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(244,114,182,.5);
+  transition: transform .2s ease;
+  display: flex; align-items: center; justify-content: center;
+  color: white;
+}
+.music-btn:hover { transform: scale(1.1) rotate(10deg); }
+
+/* ── LIGHTBOX ── */
+#lightbox {
+  position: fixed; inset: 0; z-index: 800;
+  background: rgba(0,0,0,.75);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; visibility: hidden;
+  transition: opacity .3s ease, visibility .3s ease;
+}
+#lightbox.show { opacity: 1; visibility: visible; }
+#lightbox img {
+  max-width: 90vw; max-height: 85vh;
+  border-radius: 16px;
+  box-shadow: 0 24px 80px rgba(0,0,0,.4);
+}
+#lightbox-close {
+  position: absolute; top: 20px; right: 24px;
+  background: white; border: none; border-radius: 50%;
+  width: 40px; height: 40px; font-size: 20px;
+  cursor: pointer; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ── SCROLL REVEAL ── */
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ── MOBILE ── */
+@media (max-width: 500px) {
+  .cd-box { width: 72px; }
+  .cd-num { font-size: 1.9rem; }
+  .message-box { padding: 28px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div id="cursor">🌸</div>
+<div id="cursor-trail"></div>
+
+<!-- Background canvas -->
+<canvas id="bgCanvas"></canvas>
+
+<!-- Lightbox -->
+<div id="lightbox">
+  <button id="lightbox-close">✕</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<!-- Music toggle -->
+<button class="music-btn" id="musicBtn" title="Nhạc sinh nhật">🎵</button>
+<audio id="birthdayAudio" loop>
+  <!-- Web Audio API will generate tones -->
+</audio>
+
+<!-- ══════════════════════════════════════ INTRO SCREEN -->
+<div id="intro">
+  <div style="text-align:center">
+    <div class="envelope" id="envelopeBtn">💌</div>
+    <p class="intro-hint">✨ Bấm vào để mở quà sinh nhật ✨</p>
+    <p style="margin-top:12px;font-size:.85rem;color:#b880c0;font-weight:500">dành tặng Nguyễn Ngọc Linh</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════ MAIN CONTENT -->
+<div id="main">
+
+  <!-- HERO -->
+  <div id="hero">
+    <div class="hero-badge">🎂 Special Day 🎂</div>
+    <span class="cake-main">🎂</span>
+    <h1 class="hero-title">Happy Birthday!</h1>
+    <div class="hero-name">Nguyễn Ngọc Linh 🌸</div>
+    <p class="hero-sub">Hôm nay là ngày đặc biệt của cậu — bạn bè mình chúc cậu một ngày thật vui, thật ý nghĩa và ngập tràn tiếng cười! 🎉</p>
+    <div class="scroll-hint">👇 Cuộn xuống để xem thêm 👇</div>
+  </div>
+
+  <!-- WISHES -->
+  <section id="sec-wishes">
+    <h2 class="section-title">🌸 Những Lời Chúc 🌸</h2>
+    <div class="wishes-grid">
+      <div class="wish-card">
+        <span class="wish-icon">💪</span>
+        <div class="wish-title">Sức Khỏe</div>
+        <p class="wish-text">Chúc cậu luôn khỏe mạnh, tràn đầy năng lượng để cùng tụi mình đi chơi, ăn uống thỏa thích nha! 😄</p>
+      </div>
+      <div class="wish-card">
+        <span class="wish-icon">😊</span>
+        <div class="wish-title">Hạnh Phúc</div>
+        <p class="wish-text">Chúc Linh luôn vui vẻ, cười nhiều hơn khóc, và mỗi ngày đều có lý do để cảm thấy hạnh phúc!</p>
+      </div>
+      <div class="wish-card">
+        <span class="wish-icon">🌟</span>
+        <div class="wish-title">Thành Công</div>
+        <p class="wish-text">Chúc cậu đạt được những gì cậu đang cố gắng — mình tin cậu làm được, cheer for you! 💪🌟</p>
+      </div>
+      <div class="wish-card">
+        <span class="wish-icon">💖</span>
+        <div class="wish-title">Tình Bạn</div>
+        <p class="wish-text">Cảm ơn vì đã là một người bạn tuyệt vời! Chúc tụi mình còn được chơi cùng nhau dài dài nha 🥳</p>
+      </div>
+      <div class="wish-card">
+        <span class="wish-icon">✨</span>
+        <div class="wish-title">Xinh Đẹp</div>
+        <p class="wish-text">Cậu vốn đã xinh rồi nhưng sinh nhật này chúc cậu ngày nào cũng rạng rỡ như hôm nay! 🌸</p>
+      </div>
+      <div class="wish-card">
+        <span class="wish-icon">🍀</span>
+        <div class="wish-title">May Mắn</div>
+        <p class="wish-text">Chúc cậu năm nay gặp nhiều may mắn — thi đỗ, làm tốt, và mọi chuyện đều suôn sẻ! 🍀🎉</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MESSAGE -->
+  <section class="reveal" id="sec-msg">
+    <h2 class="section-title">💌 Thư Gửi Linh 💌</h2>
+    <div class="message-box">
+      <p class="message-text">Linh ơi,
+
+Happy Birthday cậu nha! 🎉🎂
+
+Năm nay cậu lại thêm một tuổi rồi — già thêm một chút nhưng chắc vẫn trẻ con như mọi khi thôi haha 😄
+
+Mình biết cậu là người hay cười, hay phá, hay làm mọi người xung quanh vui. Ở cạnh cậu lúc nào cũng thấy năng lượng — cái đó không phải ai cũng có đâu nha.
+
+Sinh nhật này chúc cậu mọi thứ đều tốt: học hành ổn, công việc thuận, sức khỏe đầy, và quan trọng nhất là luôn vui vẻ như cậu vẫn hay vậy.
+
+Mình không giỏi nói những lời hoa mỹ lắm, nên chỉ nói thật: cậu là một người bạn rất tốt và mình trân trọng tình bạn này lắm!
+
+Chúc sinh nhật vui vẻ, ăn nhiều bánh vào! 🎂🥳</p>
+      <div class="message-sign">— Bạn của Linh 🌸</div>
+    </div>
+  </section>
+
+  <!-- COUNTDOWN TO NEXT BIRTHDAY -->
+  <section class="reveal" id="sec-cd">
+    <h2 class="section-title">⏳ Đếm Ngược Đến Sinh Nhật Tiếp Theo</h2>
+    <div class="countdown-wrap">
+      <p class="countdown-note">Nhập ngày sinh nhật của Linh để xem đếm ngược! 🎂</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:28px">
+        <input type="date" id="bdInput" style="
+          padding:12px 20px; border-radius:12px;
+          border:2px solid rgba(244,114,182,.35);
+          font-family:'Quicksand',sans-serif; font-size:1rem;
+          color:var(--text); outline:none;
+          background:white; cursor:pointer;
+        ">
+        <button onclick="startCountdown()" style="
+          background:linear-gradient(135deg,var(--pink),var(--lilac));
+          color:white; border:none; border-radius:12px;
+          padding:12px 24px; font-family:'Quicksand',sans-serif;
+          font-size:1rem; font-weight:700; cursor:pointer;
+        ">Tính 🎉</button>
+      </div>
+      <div class="cd-grid" id="cdGrid" style="display:none">
+        <div class="cd-box"><span class="cd-num" id="cdDays">0</span><span class="cd-label">NGÀY</span></div>
+        <div class="cd-box"><span class="cd-num" id="cdHours">0</span><span class="cd-label">GIỜ</span></div>
+        <div class="cd-box"><span class="cd-num" id="cdMins">0</span><span class="cd-label">PHÚT</span></div>
+        <div class="cd-box"><span class="cd-num" id="cdSecs">0</span><span class="cd-label">GIÂY</span></div>
+      </div>
+      <p id="cdMsg" style="margin-top:20px;font-weight:700;color:var(--rose);font-size:1.05rem;display:none"></p>
+    </div>
+  </section>
+
+  <!-- RANDOM WISH GENERATOR -->
+  <section class="reveal" id="sec-gen">
+    <h2 class="section-title">🎁 Lời Chúc Ngẫu Nhiên 🎁</h2>
+    <div class="wish-btn-area">
+      <p class="wish-prompt">Mỗi lần bấm sẽ có một lời chúc đặc biệt dành riêng cho Linh! Thử xem hôm nay vũ trụ nhắn gì nào 🌙</p>
+      <button class="wish-btn" onclick="generateWish()">✨ Nhận Lời Chúc ✨</button>
+      <div id="wish-output"></div>
+    </div>
+  </section>
+
+  <!-- PHOTO MEMORY BOARD -->
+  <section class="reveal" id="sec-photo">
+    <h2 class="section-title">📸 Bảng Kỷ Niệm 📸</h2>
+    <p class="memory-intro">Thêm những bức ảnh đẹp của Linh vào đây để tạo bảng kỷ niệm sinh nhật thật ý nghĩa! 🌸</p>
+    <div class="drop-zone" id="dropZone" onclick="document.getElementById('photo-input').click()">
+      <span class="drop-icon">📷</span>
+      <p class="drop-label">Bấm hoặc kéo thả ảnh vào đây</p>
+      <p style="font-size:.8rem;color:#c0a0c0;margin-top:6px">Hỗ trợ JPG, PNG, GIF</p>
+    </div>
+    <input type="file" id="photo-input" accept="image/*" multiple>
+    <div id="photo-grid"></div>
+  </section>
+
+  <!-- FIREWORKS -->
+  <section class="reveal" id="sec-fw">
+    <h2 class="section-title">🎆 Bắn Pháo Hoa 🎆</h2>
+    <div class="firework-area">
+      <p class="wish-prompt">Bấm để bắn pháo hoa mừng sinh nhật Linh! 🎉</p>
+      <button class="fw-btn" onclick="launchFireworks()">🎆 Bắn Pháo Hoa! 🎆</button>
+    </div>
+  </section>
+
+</div><!-- end #main -->
+
+<footer>
+  Made with <span>💖</span> dành tặng Nguyễn Ngọc Linh &nbsp;🌸&nbsp; Happy Birthday!
+</footer>
+
+<!-- ══════════════════════════════════════ SCRIPTS -->
+<script>
+/* ── CURSOR ── */
+const cursor = document.getElementById('cursor');
+const trail  = document.getElementById('cursor-trail');
+let mx=0,my=0,tx=0,ty=0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx+'px'; cursor.style.top = my+'px';
+});
+setInterval(()=>{
+  tx += (mx-tx)*.18; ty += (my-ty)*.18;
+  trail.style.left = tx+'px'; trail.style.top = ty+'px';
+},16);
+
+/* ── BACKGROUND CANVAS (particles) ── */
+(function(){
+  const canvas = document.getElementById('bgCanvas');
+  const ctx = canvas.getContext('2d');
+  let W,H,particles=[];
+  function resize(){ W=canvas.width=window.innerWidth; H=canvas.height=window.innerHeight; }
+  resize(); window.addEventListener('resize',resize);
+  const emojis=['🌸','🌷','💖','✨','🌺','⭐','💫','🦋'];
+  for(let i=0;i<28;i++){
+    particles.push({
+      x:Math.random()*window.innerWidth,
+      y:Math.random()*window.innerHeight,
+      e:emojis[Math.floor(Math.random()*emojis.length)],
+      s:.7+Math.random()*.9,
+      vy:.3+Math.random()*.6,
+      vx:(Math.random()-.5)*.4,
+      rot:Math.random()*360,
+      rotV:(Math.random()-.5)*1.5,
+      a:.25+Math.random()*.35
+    });
+  }
+  function loop(){
+    ctx.clearRect(0,0,W,H);
+    particles.forEach(p=>{
+      ctx.save();
+      ctx.globalAlpha=p.a;
+      ctx.font=p.s*28+'px serif';
+      ctx.translate(p.x,p.y);
+      ctx.rotate(p.rot*Math.PI/180);
+      ctx.fillText(p.e,0,0);
+      ctx.restore();
+      p.y+=p.vy; p.x+=p.vx; p.rot+=p.rotV;
+      if(p.y>window.innerHeight+40) p.y=-40;
+      if(p.x<-40) p.x=window.innerWidth+40;
+      if(p.x>window.innerWidth+40) p.x=-40;
+    });
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+/* ── INTRO ── */
+document.getElementById('envelopeBtn').addEventListener('click',()=>{
+  const intro = document.getElementById('intro');
+  intro.classList.add('hidden');
+  playOpenSound();
+  spawnConfetti();
+});
+
+/* ── SCROLL REVEAL ── */
+const revealEls = document.querySelectorAll('.reveal, .wish-card');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:.12});
+revealEls.forEach(el=>io.observe(el));
+
+/* ── RANDOM WISH GENERATOR ── */
+const wishes = [
+  "🌸 Chúc cậu sinh nhật vui vẻ! Năm nay mọi thứ đều thuận, không còn muộn deadline nữa nha 😂",
+  "⭐ Cậu là một trong những người bạn tốt nhất mình có — chúc cậu luôn hạnh phúc và khỏe mạnh!",
+  "💖 Chúc cậu năm nay gặp nhiều may mắn, ít gặp muộn phiền, và ăn nhiều đồ ngon với bạn bè! 🍜",
+  "🦋 Happy Birthday! Chúc cậu tuổi mới tự tin hơn, bứt phá hơn và vẫn dễ thương như hồi nào!",
+  "🌟 Chúc cậu mọi kế hoạch năm nay đều thành công — và nếu có thất bại thì tụi mình cùng vực dậy! 💪",
+  "🎂 Sinh nhật chỉ có một lần một năm, vậy nên cậu phải tận hưởng thật nhiều vào hôm nay nha! 🥳",
+  "💫 Chúc cậu luôn có năng lượng để đi chơi, đi ăn, và làm mọi thứ cậu thích — tụi mình chờ cậu đó!",
+  "🌺 Cậu là người hay cười nhất nhóm — chúc cậu giữ mãi nụ cười đó nhé, trông dễ thương lắm! 😊",
+  "🎉 Happy Birthday Linh! Hôm nay được phép ăn nhiều bánh mà không cần đếm calories nha! 🎂😄",
+  "🍀 Chúc cậu gặp may: mọi thứ đang chờ đợi đều sớm thành hiện thực, và mọi lo lắng đều tan biến!",
+  "🌙 Bạn bè tốt như cậu thật hiếm — mình trân trọng tình bạn này lắm. Chúc cậu luôn vui nha! 🌸",
+  "🎵 Chúc cậu sinh nhật vui, đi karaoke đừng quên rủ mình, và năm nay hát hay hơn năm ngoái nha 🎤😂",
+];
+let lastWishIdx = -1;
+function generateWish(){
+  let idx;
+  do { idx = Math.floor(Math.random()*wishes.length); } while(idx===lastWishIdx);
+  lastWishIdx = idx;
+  const el = document.getElementById('wish-output');
+  el.className = '';
+  el.textContent = '';
+  void el.offsetWidth;
+  el.textContent = wishes[idx];
+  el.className = 'show';
+  spawnMiniConfetti();
+}
+
+/* ── COUNTDOWN ── */
+let cdInterval = null;
+function startCountdown(){
+  const val = document.getElementById('bdInput').value;
+  if(!val) return;
+  if(cdInterval) clearInterval(cdInterval);
+  const [y,m,d] = val.split('-').map(Number);
+
+  function tick(){
+    const now = new Date();
+    let next = new Date(now.getFullYear(), m-1, d, 0, 0, 0);
+    if(next <= now) next = new Date(now.getFullYear()+1, m-1, d, 0, 0, 0);
+    const diff = next - now;
+    const days  = Math.floor(diff/86400000);
+    const hours = Math.floor((diff%86400000)/3600000);
+    const mins  = Math.floor((diff%3600000)/60000);
+    const secs  = Math.floor((diff%60000)/1000);
+
+    const isToday = now.getMonth()===m-1 && now.getDate()===d;
+    const msg = document.getElementById('cdMsg');
+    const grid = document.getElementById('cdGrid');
+
+    if(isToday){
+      grid.style.display='none';
+      msg.style.display='block';
+      msg.textContent='🎉 Hôm nay là sinh nhật Linh rồi! Happy Birthday! 🎂🎉';
+      spawnConfetti();
+    } else {
+      grid.style.display='flex';
+      msg.style.display='block';
+      msg.textContent=`Còn ${days} ngày nữa là đến sinh nhật Linh! 🌸`;
+      document.getElementById('cdDays').textContent=String(days).padStart(2,'0');
+      document.getElementById('cdHours').textContent=String(hours).padStart(2,'0');
+      document.getElementById('cdMins').textContent=String(mins).padStart(2,'0');
+      document.getElementById('cdSecs').textContent=String(secs).padStart(2,'0');
+    }
+  }
+  tick();
+  cdInterval = setInterval(tick, 1000);
+}
+
+/* ── PHOTO BOARD ── */
+const dropZone = document.getElementById('dropZone');
+const photoInput = document.getElementById('photo-input');
+const photoGrid  = document.getElementById('photo-grid');
+
+photoInput.addEventListener('change', e => handleFiles(e.target.files));
+dropZone.addEventListener('dragover',  e => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+dropZone.addEventListener('dragleave', ()=> dropZone.classList.remove('drag-over'));
+dropZone.addEventListener('drop', e => {
+  e.preventDefault(); dropZone.classList.remove('drag-over');
+  handleFiles(e.dataTransfer.files);
+});
+
+function handleFiles(files){
+  [...files].forEach(f=>{
+    if(!f.type.startsWith('image/')) return;
+    const reader = new FileReader();
+    reader.onload = ev => addPhoto(ev.target.result);
+    reader.readAsDataURL(f);
+  });
+}
+function addPhoto(src){
+  const div = document.createElement('div');
+  div.className = 'photo-thumb';
+  div.innerHTML = `<img src="${src}" alt=""><button class="del" onclick="this.parentElement.remove()">✕</button>`;
+  div.querySelector('img').addEventListener('click', ()=>{
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox').classList.add('show');
+  });
+  photoGrid.prepend(div);
+}
+document.getElementById('lightbox').addEventListener('click', e=>{
+  if(e.target===e.currentTarget||e.target.id==='lightbox-close')
+    document.getElementById('lightbox').classList.remove('show');
+});
+
+/* ── FIREWORKS ── */
+function launchFireworks(){
+  const canvas = document.createElement('canvas');
+  canvas.style.cssText='position:fixed;inset:0;z-index:700;pointer-events:none;';
+  canvas.width=window.innerWidth; canvas.height=window.innerHeight;
+  document.body.appendChild(canvas);
+  const ctx = canvas.getContext('2d');
+  const particles=[];
+  const colors=['#f472b6','#c084fc','#fb923c','#facc15','#34d399','#60a5fa','#f87171'];
+
+  function mkParticle(x,y){
+    const count=80+Math.floor(Math.random()*60);
+    for(let i=0;i<count;i++){
+      const angle=Math.random()*Math.PI*2;
+      const speed=2+Math.random()*6;
+      particles.push({
+        x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,
+        color:colors[Math.floor(Math.random()*colors.length)],
+        life:1,decay:.012+Math.random()*.018,
+        size:3+Math.random()*4
+      });
+    }
+  }
+
+  let launches=0;
+  const launchInterval=setInterval(()=>{
+    const x=100+Math.random()*(window.innerWidth-200);
+    const y=80+Math.random()*(window.innerHeight*.6);
+    mkParticle(x,y);
+    playFireworkSound();
+    if(++launches>=8) clearInterval(launchInterval);
+  },350);
+
+  function animate(){
+    ctx.fillStyle='rgba(0,0,0,.18)';
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    for(let i=particles.length-1;i>=0;i--){
+      const p=particles[i];
+      p.x+=p.vx; p.y+=p.vy; p.vy+=.06;
+      p.vx*=.98; p.vy*=.98;
+      p.life-=p.decay;
+      ctx.globalAlpha=Math.max(0,p.life);
+      ctx.fillStyle=p.color;
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.size*p.life,0,Math.PI*2); ctx.fill();
+      if(p.life<=0) particles.splice(i,1);
+    }
+    ctx.globalAlpha=1;
+    if(particles.length>0||launches<8) requestAnimationFrame(animate);
+    else { setTimeout(()=>canvas.remove(),500); }
+  }
+  animate();
+}
+
+/* ── CONFETTI ── */
+function spawnConfetti(){
+  const emojis=['🎉','🎊','🌸','💖','⭐','🎈','✨','🎀'];
+  for(let i=0;i<50;i++){
+    setTimeout(()=>{
+      const el=document.createElement('div');
+      el.style.cssText=`
+        position:fixed;left:${Math.random()*100}vw;top:-40px;
+        font-size:${1.2+Math.random()*1.4}rem;
+        pointer-events:none;z-index:999;
+        animation:fall ${2+Math.random()*3}s linear forwards;
+      `;
+      el.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+      document.body.appendChild(el);
+      el.addEventListener('animationend',()=>el.remove());
+    },i*80);
+  }
+  if(!document.getElementById('fallStyle')){
+    const s=document.createElement('style');
+    s.id='fallStyle';
+    s.textContent=`@keyframes fall{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}`;
+    document.head.appendChild(s);
+  }
+}
+function spawnMiniConfetti(){
+  const el=document.querySelector('#wish-output');
+  if(!el) return;
+  const rect=el.getBoundingClientRect();
+  const emojis=['✨','💖','🌸','⭐'];
+  for(let i=0;i<12;i++){
+    const dot=document.createElement('div');
+    dot.style.cssText=`
+      position:fixed;left:${rect.left+Math.random()*rect.width}px;
+      top:${rect.top+Math.random()*rect.height}px;
+      pointer-events:none;z-index:999;font-size:.9rem;
+      animation:miniFloat .8s ease forwards;
+    `;
+    dot.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+    document.body.appendChild(dot);
+    dot.addEventListener('animationend',()=>dot.remove());
+  }
+  if(!document.getElementById('miniStyle')){
+    const s=document.createElement('style');
+    s.id='miniStyle';
+    s.textContent=`@keyframes miniFloat{0%{transform:translateY(0);opacity:1}100%{transform:translateY(-60px);opacity:0}}`;
+    document.head.appendChild(s);
+  }
+}
+
+/* ── WEB AUDIO ── */
+let audioCtx=null, musicPlaying=false, musicNodes=[];
+function getAudioCtx(){
+  if(!audioCtx) audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+  return audioCtx;
+}
+function playOpenSound(){
+  try{
+    const ctx=getAudioCtx();
+    const notes=[261,329,392,523];
+    notes.forEach((freq,i)=>{
+      const osc=ctx.createOscillator();
+      const gain=ctx.createGain();
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.frequency.value=freq; osc.type='sine';
+      gain.gain.setValueAtTime(0,ctx.currentTime+i*.12);
+      gain.gain.linearRampToValueAtTime(.18,ctx.currentTime+i*.12+.05);
+      gain.gain.linearRampToValueAtTime(0,ctx.currentTime+i*.12+.35);
+      osc.start(ctx.currentTime+i*.12);
+      osc.stop(ctx.currentTime+i*.12+.4);
+    });
+  }catch(e){}
+}
+function playFireworkSound(){
+  try{
+    const ctx=getAudioCtx();
+    const buf=ctx.createBuffer(1,ctx.sampleRate*.3,ctx.sampleRate);
+    const data=buf.getChannelData(0);
+    for(let i=0;i<data.length;i++) data[i]=(Math.random()*2-1)*Math.exp(-i/ctx.sampleRate*8);
+    const src=ctx.createBufferSource();
+    const gain=ctx.createGain();
+    src.buffer=buf; gain.gain.value=.25;
+    src.connect(gain); gain.connect(ctx.destination);
+    src.start();
+  }catch(e){}
+}
+
+// Birthday melody (simple Happy Birthday notes)
+const melody=[
+  [392,.3],[392,.1],[440,.4],[392,.4],[523,.4],[494,.8],
+  [392,.3],[392,.1],[440,.4],[392,.4],[587,.4],[523,.8],
+  [392,.3],[392,.1],[784,.4],[659,.4],[523,.4],[494,.4],[440,.8],
+  [698,.3],[698,.1],[659,.4],[523,.4],[587,.4],[523,.8]
+];
+
+let melodyTimeout=null, melodyIdx=0;
+function playMelody(){
+  if(!musicPlaying) return;
+  const ctx=getAudioCtx();
+  function playNote(i){
+    if(!musicPlaying) return;
+    const [freq,dur]=melody[i%melody.length];
+    const osc=ctx.createOscillator();
+    const gain=ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.frequency.value=freq; osc.type='triangle';
+    const t=ctx.currentTime;
+    gain.gain.setValueAtTime(0,t);
+    gain.gain.linearRampToValueAtTime(.12,t+.02);
+    gain.gain.linearRampToValueAtTime(.1,t+dur*.6);
+    gain.gain.linearRampToValueAtTime(0,t+dur*.9);
+    osc.start(t); osc.stop(t+dur);
+    melodyTimeout=setTimeout(()=>playNote((i+1)%melody.length), dur*1000);
+  }
+  playNote(melodyIdx);
+}
+
+document.getElementById('musicBtn').addEventListener('click',()=>{
+  musicPlaying=!musicPlaying;
+  document.getElementById('musicBtn').textContent=musicPlaying?'🔇':'🎵';
+  if(musicPlaying){ getAudioCtx().resume(); playMelody(); }
+  else { clearTimeout(melodyTimeout); }
+});
+
+/* ── TOUCH SPARKLE ── */
+document.addEventListener('click', e=>{
+  if(e.target.closest('button,input,.drop-zone,.photo-thumb')) return;
+  const el=document.createElement('div');
+  el.style.cssText=`
+    position:fixed;left:${e.clientX}px;top:${e.clientY}px;
+    pointer-events:none;z-index:999;font-size:1.4rem;
+    transform:translate(-50%,-50%);
+    animation:sparkPop .6s ease forwards;
+  `;
+  const sparks=['✨','💖','🌸','⭐','💫'];
+  el.textContent=sparks[Math.floor(Math.random()*sparks.length)];
+  document.body.appendChild(el);
+  el.addEventListener('animationend',()=>el.remove());
+});
+if(!document.getElementById('sparkStyle')){
+  const s=document.createElement('style');
+  s.id='sparkStyle';
+  s.textContent=`@keyframes sparkPop{0%{transform:translate(-50%,-50%) scale(.5);opacity:1}100%{transform:translate(-50%,-130%) scale(1.3);opacity:0}}`;
+  document.head.appendChild(s);
+}
+</script>
+</body>
+</html>
